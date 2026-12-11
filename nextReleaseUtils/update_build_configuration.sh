@@ -28,6 +28,7 @@ path_to_simrel_build_repo="../../simrel.build"
 jenkinsfile="Jenkinsfile"
 jenkinsfile_reporeports="Jenkinsfile-reporeports"
 jenkinsfile_oomph_report="Jenkinsfile-oomph-report"
+jenkinsfile_sbom="Jenkinsfile-sbom"
 pom_xml="pom.xml"
 simrel_aggr="simrel.aggr"
 
@@ -70,6 +71,8 @@ fi
 sed -i "s/TRAIN_NAME = \".*\"/TRAIN_NAME = \"${release_name}\"/g" "${path_to_simrel_build_repo}/${jenkinsfile}"
 sed -i "s/TRAIN_NAME = \".*\"/TRAIN_NAME = \"${release_name}\"/g" "${path_to_simrel_build_repo}/${jenkinsfile_reporeports}"
 sed -i "s/def trainLocation = '.*'/def trainLocation = 'staging\/${release_name}'/g" "${path_to_simrel_build_repo}/${jenkinsfile_oomph_report}"
+#sed -i "s/choice(.*name: 'LOCATION_VERSION',.* choices: [.*\"2026-06\",/foo/g" "${path_to_simrel_build_repo}/${jenkinsfile_sbom}"
+sed -i "s/choice([\r\n ]+name: 'LOCATION_VERSION/foo/g" "${path_to_simrel_build_repo}/${jenkinsfile_sbom}"
 
 # Update pom.xml
 # Unfortunately the namesspaces has to be defined for pom.xml files
